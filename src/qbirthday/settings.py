@@ -3,7 +3,7 @@
 Override QSettings to add default values
 """
 
-from PyQt5 import QtCore
+from PyQt6 import QtCore
 
 from .backends import BACKENDS
 from .paths import GENERIC_DATA_LOCATION

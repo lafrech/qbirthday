@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from PyQt5 import QtWidgets, uic
+from PyQt6 import QtWidgets, uic
 
 from .backends import BACKENDS
 from .paths import UI_FILES_DIR
@@ -33,10 +33,12 @@ class IcsExportPreferencesDialog(QtWidgets.QDialog):
 
         self.filePathButton.clicked.connect(self.get_filepath)
 
-        self.buttonBox.button(QtWidgets.QDialogButtonBox.Apply).clicked.connect(
-            self.save
-        )
-        self.buttonBox.button(QtWidgets.QDialogButtonBox.Ok).clicked.connect(self.save)
+        self.buttonBox.button(
+            QtWidgets.QDialogButtonBox.StandardButton.Apply
+        ).clicked.connect(self.save)
+        self.buttonBox.button(
+            QtWidgets.QDialogButtonBox.StandardButton.Ok
+        ).clicked.connect(self.save)
 
         # TODO: disable OK and Apply if no path provided?
 
@@ -49,8 +51,8 @@ class IcsExportPreferencesDialog(QtWidgets.QDialog):
         # TODO: use QFileDialog.getOpenFileName?
         dialog = QtWidgets.QFileDialog(self)
         dialog.setDirectory(str(current_filedir))
-        dialog.setFileMode(QtWidgets.QFileDialog.AnyFile)
-        if dialog.exec_():
+        dialog.setFileMode(QtWidgets.QFileDialog.FileMode.AnyFile)
+        if dialog.exec():
             self.filePathEdit.setText(dialog.selectedFiles()[0])
 
     def save(self):
@@ -93,7 +95,7 @@ class PreferencesDialog(QtWidgets.QDialog):
 
         self.icsExportCheckBox.stateChanged.connect(self.icsExportButton.setEnabled)
         self.icsExportButton.clicked.connect(
-            lambda: IcsExportPreferencesDialog(self.settings, self).exec_()
+            lambda: IcsExportPreferencesDialog(self.settings, self).exec()
         )
 
         self.bcknd_chkbx = {}
@@ -116,7 +118,7 @@ class PreferencesDialog(QtWidgets.QDialog):
                         # http://stackoverflow.com/questions/18836291/
                         lambda ignore, dlg=bcknd.cls.CONFIG_DLG: dlg(
                             self.settings, self
-                        ).exec_()
+                        ).exec()
                     )
                     hbox.addWidget(button)
             else:
@@ -124,10 +126,12 @@ class PreferencesDialog(QtWidgets.QDialog):
                 self.bcknd_chkbx[bcknd.id].setEnabled(False)
                 self.bcknd_chkbx[bcknd.id].setToolTip(bcknd.exc_str)
 
-        self.buttonBox.button(QtWidgets.QDialogButtonBox.Apply).clicked.connect(
-            self.save
-        )
-        self.buttonBox.button(QtWidgets.QDialogButtonBox.Ok).clicked.connect(self.save)
+        self.buttonBox.button(
+            QtWidgets.QDialogButtonBox.StandardButton.Apply
+        ).clicked.connect(self.save)
+        self.buttonBox.button(
+            QtWidgets.QDialogButtonBox.StandardButton.Ok
+        ).clicked.connect(self.save)
 
     def save(self):
         """Save settings"""

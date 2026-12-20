@@ -1,6 +1,6 @@
 """Status icon"""
 
-from PyQt5 import QtCore, QtGui, QtWidgets
+from PyQt6 import QtCore, QtGui, QtWidgets
 
 from .aboutdialog import AboutDialog
 from .paths import PICS_PATHS
@@ -28,12 +28,12 @@ class StatusIcon(QtWidgets.QSystemTrayIcon):
         menu.addAction(
             QtGui.QIcon.fromTheme("preferences-other"),
             self.tr("Preferences"),
-            lambda: PreferencesDialog(self.settings, self.main_window).exec_(),
+            lambda: PreferencesDialog(self.settings, self.main_window).exec(),
         )
         menu.addAction(
             QtGui.QIcon.fromTheme("help-about"),
             self.tr("About"),
-            lambda: AboutDialog(self.main_window).exec_(),
+            lambda: AboutDialog(self.main_window).exec(),
         )
         menu.addAction(
             QtGui.QIcon.fromTheme("application-exit"),
@@ -47,8 +47,8 @@ class StatusIcon(QtWidgets.QSystemTrayIcon):
         # Display birthdays on left click
         def tray_icon_activated_cb(reason):
             if (
-                reason == QtWidgets.QSystemTrayIcon.Trigger
-                or reason == QtWidgets.QSystemTrayIcon.DoubleClick
+                reason == QtWidgets.QSystemTrayIcon.ActivationReason.Trigger
+                or reason == QtWidgets.QSystemTrayIcon.ActivationReason.DoubleClick
             ):
                 # Toggle birthday window visibility
                 self.main_window.setVisible(not self.main_window.isVisible())

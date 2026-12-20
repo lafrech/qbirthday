@@ -1,6 +1,6 @@
 """About dialog"""
 
-from PyQt5 import QtGui, QtWidgets, uic
+from PyQt6 import QtGui, QtWidgets, uic
 
 from qbirthday import __about__ as about
 
@@ -41,4 +41,4 @@ class AboutDialog(QtWidgets.QDialog):
 
         # License
         self.licenseTextEdit.insertPlainText(about.__license_long__)
-        self.licenseTextEdit.moveCursor(QtGui.QTextCursor.Start)
+        self.licenseTextEdit.moveCursor(QtGui.QTextCursor.MoveOperation.Start)

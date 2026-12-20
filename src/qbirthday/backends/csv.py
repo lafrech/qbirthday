@@ -3,7 +3,7 @@
 import csv
 import datetime as dt
 
-from PyQt5 import QtCore, QtWidgets, uic
+from PyQt6 import QtCore, QtWidgets, uic
 
 from qbirthday.paths import APP_DATA_LOCATION, UI_FILES_DIR
 
@@ -24,10 +24,12 @@ class CSVPreferencesDialog(QtWidgets.QDialog):
         self.filePathEdit.setText(self.settings.value("CSV/filepath"))
         self.filePathButton.clicked.connect(self.get_filepath)
         self.delimiterEdit.setText(self.settings.value("CSV/delimiter"))
-        self.buttonBox.button(QtWidgets.QDialogButtonBox.Apply).clicked.connect(
-            self.save
-        )
-        self.buttonBox.button(QtWidgets.QDialogButtonBox.Ok).clicked.connect(self.save)
+        self.buttonBox.button(
+            QtWidgets.QDialogButtonBox.StandardButton.Apply
+        ).clicked.connect(self.save)
+        self.buttonBox.button(
+            QtWidgets.QDialogButtonBox.StandardButton.Ok
+        ).clicked.connect(self.save)
 
         # TODO: disable OK and Apply if no path provided
 

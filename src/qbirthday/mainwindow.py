@@ -2,7 +2,7 @@
 
 import datetime
 
-from PyQt5 import QtCore, QtGui, QtWidgets, uic
+from PyQt6 import QtCore, QtGui, QtWidgets, uic
 
 from .birthday_list import BirthdayList
 from .paths import PICS_PATHS, UI_FILES_DIR
@@ -17,9 +17,9 @@ class MainWindow(QtWidgets.QMainWindow):
         super().__init__()
 
         self.setWindowFlags(
-            QtCore.Qt.Tool
-            | QtCore.Qt.FramelessWindowHint
-            | QtCore.Qt.WindowStaysOnTopHint
+            QtCore.Qt.WindowType.Tool
+            | QtCore.Qt.WindowType.FramelessWindowHint
+            | QtCore.Qt.WindowType.WindowStaysOnTopHint
         )  # ??
 
         uic.loadUi(str(UI_FILES_DIR / "mainwindow.ui"), self)
@@ -115,9 +115,15 @@ class MainWindow(QtWidgets.QMainWindow):
             self.tr("{} years old").format(datetime.date.today().year - birthdate.year)
         )
 
-        label_day.setAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter)
-        label_when.setAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter)
-        label_age.setAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter)
+        label_day.setAlignment(
+            QtCore.Qt.AlignmentFlag.AlignRight | QtCore.Qt.AlignmentFlag.AlignVCenter
+        )
+        label_when.setAlignment(
+            QtCore.Qt.AlignmentFlag.AlignRight | QtCore.Qt.AlignmentFlag.AlignVCenter
+        )
+        label_age.setAlignment(
+            QtCore.Qt.AlignmentFlag.AlignRight | QtCore.Qt.AlignmentFlag.AlignVCenter
+        )
 
         labels = [
             label_image,

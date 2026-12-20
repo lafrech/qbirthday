@@ -7,7 +7,7 @@ in a specified period around today's date.
 import datetime as dt
 from collections import defaultdict
 
-from PyQt5 import QtCore
+from PyQt6 import QtCore
 
 from .backends import BACKENDS
 from .backends.exceptions import BackendReadError

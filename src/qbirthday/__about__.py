@@ -2,7 +2,7 @@
 
 import importlib.metadata
 
-from PyQt5 import QtCore
+from PyQt6 import QtCore
 
 __title__ = "QBirthday"
 __summary__ = QtCore.QT_TR_NOOP("Birthday reminder")

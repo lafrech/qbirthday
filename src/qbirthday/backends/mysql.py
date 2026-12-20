@@ -1,6 +1,6 @@
 """MySQL backend"""
 
-from PyQt5 import QtWidgets, uic
+from PyQt6 import QtWidgets, uic
 
 from qbirthday.paths import UI_FILES_DIR
 
@@ -42,10 +42,12 @@ class MySqlPreferencesDialog(QtWidgets.QDialog):
         self.dateColEdit.setText(self.settings.value("datecol", type=str))
         self.settings.endGroup()
 
-        self.buttonBox.button(QtWidgets.QDialogButtonBox.Apply).clicked.connect(
-            self.save
-        )
-        self.buttonBox.button(QtWidgets.QDialogButtonBox.Ok).clicked.connect(self.save)
+        self.buttonBox.button(
+            QtWidgets.QDialogButtonBox.StandardButton.Apply
+        ).clicked.connect(self.save)
+        self.buttonBox.button(
+            QtWidgets.QDialogButtonBox.StandardButton.Ok
+        ).clicked.connect(self.save)
 
         # TODO: disable OK and Apply if empty/invalid field
 

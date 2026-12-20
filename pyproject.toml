@@ -22,7 +22,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-  "PyQt5>=5.15",
+  "PyQt6>=6.12",
 ]
 
 [project.scripts]

@@ -8,18 +8,22 @@ PICS_PATHS is a dict of strings
 
 from pathlib import Path
 
-from PyQt5 import QtCore
+from PyQt6 import QtCore
 
 GENERIC_DATA_LOCATION = (
     Path(
         QtCore.QStandardPaths.writableLocation(
-            QtCore.QStandardPaths.GenericDataLocation
+            QtCore.QStandardPaths.StandardLocation.GenericDataLocation
         )
     )
     / "QBirthday"
 )
 APP_DATA_LOCATION = (
-    Path(QtCore.QStandardPaths.writableLocation(QtCore.QStandardPaths.AppDataLocation))
+    Path(
+        QtCore.QStandardPaths.writableLocation(
+            QtCore.QStandardPaths.StandardLocation.AppDataLocation
+        )
+    )
     / "QBirthday"
 )
 

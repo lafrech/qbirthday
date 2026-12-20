@@ -10,7 +10,7 @@ Original source from:
 
 import sys
 
-from PyQt5 import QtCore, QtGui, QtWidgets
+from PyQt6 import QtCore, QtGui, QtWidgets
 
 from .mainwindow import MainWindow
 from .paths import PICS_PATHS, QM_FILES_DIR
@@ -32,7 +32,7 @@ def main():
     translator_qt = QtCore.QTranslator()
     translator_qt.load(
         f"qt_{locale}",
-        QtCore.QLibraryInfo.location(QtCore.QLibraryInfo.TranslationsPath),
+        QtCore.QLibraryInfo.path(QtCore.QLibraryInfo.LibraryPath.TranslationsPath),
     )
     app.installTranslator(translator_qt)
     # Load translator for own strings
@@ -46,4 +46,4 @@ def main():
     # Main window
     MainWindow()
 
-    sys.exit(app.exec_())
+    sys.exit(app.exec())
