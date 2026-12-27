@@ -44,16 +44,30 @@ class MainWindow(QtWidgets.QMainWindow):
         """Callback for "show" event"""
 
         super().showEvent(event)
-
-        # Window shall appear under system tray icon
-        systray_icon_pos = self.status_icon.geometry().center()
-        self.move(
-            systray_icon_pos.x() - self.width() // 2,
-            systray_icon_pos.y(),
-        )
+        self._position_window()
 
         # Ensure the window is not minimized on virtual desktop change
         self.showNormal()
+
+    def _position_window(self):
+        """Fit the window to the birthday list and keep it on the tray's screen."""
+        icon = self.status_icon.geometry()
+        pos = icon.center() if icon.isValid() else QtGui.QCursor.pos()
+        screen = QtGui.QGuiApplication.screenAt(pos) or self.screen()
+        available = screen.availableGeometry()
+
+        # The window's size hint only includes the title height and layout spacing.
+        size = self.birthdaysLayout.sizeHint()
+        size.setWidth(max(size.width(), self.titleLabel.sizeHint().width()))
+        size += self.sizeHint()
+        if size.height() > available.height():
+            scrollbar = self.birthdaysScrollArea.verticalScrollBar()
+            size.setWidth(size.width() + scrollbar.sizeHint().width())
+        self.resize(size.boundedTo(available.size()))
+
+        x = min(pos.x() - self.width() // 2, available.right() - self.width() + 1)
+        y = min(pos.y(), available.bottom() - self.height() + 1)
+        self.move(max(x, available.left()), max(y, available.top()))
 
     def reload(self):
         """Reload birthdays and update GUI accordingly"""
@@ -80,13 +94,18 @@ class MainWindow(QtWidgets.QMainWindow):
         # Add birthdays
         firstday = self.settings.value("firstday", type=int)
         lastday = self.settings.value("lastday", type=int)
+        row = 0
         for delta_day in range(firstday, lastday + 1):
             for birthdate, name in self.bday_list.check_day(delta_day):
-                row = self.birthdaysLayout.rowCount()
                 for col, label in enumerate(
                     self.make_birthday_line(delta_day, name, birthdate)
                 ):
                     self.birthdaysLayout.addWidget(label, row, col)
+                row += 1
+
+        if self.isVisible():
+            # Wait for Qt to show the new labels before measuring the grid.
+            QtCore.QTimer.singleShot(0, self._position_window)
 
     def check_new_day(self):
         """Check for new day
