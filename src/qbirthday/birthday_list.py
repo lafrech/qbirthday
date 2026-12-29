@@ -4,6 +4,7 @@ BirthdayList is a structure storing birthdates and keeping track of birthdays
 in a specified period around today's date.
 """
 
+import calendar
 import datetime as dt
 from collections import defaultdict
 
@@ -77,13 +78,21 @@ class BirthdayList(QtCore.QObject):
     def _update(self):
         """Update self.birthdays with all birthdays in specified period"""
         self._birthdays.clear()
+
+        def add_birthdays(day_idx, check_month, check_day):
+            for date, birthdate_list in self._birthdates.items():
+                if date.day == check_day and date.month == check_month:
+                    self._birthdays[day_idx].extend(
+                        [(date, name) for name in birthdate_list]
+                    )
+
+        today = dt.date.today()
         for day_num in range(
             self.settings.value("firstday", type=int),
             self.settings.value("lastday", type=int) + 1,
         ):
-            day = dt.date.today() + dt.timedelta(day_num)
-            for date, birthdate_list in self._birthdates.items():
-                if day.day == date.day and day.month == date.month:
-                    self._birthdays[day_num].extend(
-                        [(date, name) for name in birthdate_list]
-                    )
+            day = today + dt.timedelta(day_num)
+            # Set reminder for February 29th birthdays on March 1st if non-leap year
+            if day.day == 1 and day.month == 3 and not calendar.isleap(day.year):
+                add_birthdays(day_num, 2, 29)
+            add_birthdays(day_num, day.month, day.day)
