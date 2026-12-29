@@ -70,23 +70,22 @@ class MainWindow(QtWidgets.QMainWindow):
         else:
             self.titleLabel.setText(self.tr("No birthdays in specified period"))
 
-        # Empty birthday list
-        # http://stackoverflow.com/questions/4528347/
-        for i in reversed(range(self.birthdaysLayout.count())):
-            widget = self.birthdaysLayout.itemAt(i).widget()
-            self.birthdaysLayout.removeWidget(widget)
-            widget.setParent(None)
+        # Empty birthdays list
+        # https://stackoverflow.com/questions/9374063/
+        while self.birthdaysLayout.count():
+            self.birthdaysLayout.takeAt(0).widget().deleteLater()
 
         # Add birthdays
+        row = 0
         firstday = self.settings.value("firstday", type=int)
         lastday = self.settings.value("lastday", type=int)
         for delta_day in range(firstday, lastday + 1):
             for birthdate, name in self.bday_list.check_day(delta_day):
-                row = self.birthdaysLayout.rowCount()
                 for col, label in enumerate(
                     self.make_birthday_line(delta_day, name, birthdate)
                 ):
                     self.birthdaysLayout.addWidget(label, row, col)
+                row += 1
 
     def check_new_day(self):
         """Check for new day
