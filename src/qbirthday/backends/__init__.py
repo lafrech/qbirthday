@@ -11,8 +11,10 @@ from .exceptions import BackendMissingLibraryError
 # id: short name used in settings file
 # name: translatable display name
 # cls: backend class or None is ImportError
-# exc_str: translatable import error message or None
-BackendDescription = namedtuple("BackendDescription", ["id", "name", "cls", "exc_str"])
+# missing_library: library name for the preferences tooltip or None
+BackendDescription = namedtuple(
+    "BackendDescription", ["id", "name", "cls", "missing_library"]
+)
 
 BACKENDS = []
 
@@ -21,7 +23,7 @@ for module_name in ("csv", "mysql", "lightning"):
         module = importlib.import_module(f"qbirthday.backends.{module_name}")
     except BackendMissingLibraryError as exc:
         BACKENDS.append(
-            BackendDescription(exc.bcknd_id, exc.bcknd_name, None, str(exc))
+            BackendDescription(exc.bcknd_id, exc.bcknd_name, None, exc.lib_name)
         )
     else:
         bcknd_id = module.BACKEND_ID

@@ -2,10 +2,10 @@
 
 import importlib.metadata
 
-from PyQt6 import QtCore
+from PyQt6.QtCore import QT_TRANSLATE_NOOP
 
 __title__ = "QBirthday"
-__summary__ = QtCore.QT_TR_NOOP("Birthday reminder")
+__summary__ = QT_TRANSLATE_NOOP("AboutDialog", "Birthday reminder")
 __uri__ = "https://github.com/lafrech/qbirthday"
 
 __version__ = importlib.metadata.version("qbirthday")

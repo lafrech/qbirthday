@@ -4,6 +4,11 @@
 <context>
     <name>AboutDialog</name>
     <message>
+        <location filename="../__about__.py" line="8"/>
+        <source>Birthday reminder</source>
+        <translation>Rappel d&apos;anniversaire</translation>
+    </message>
+    <message>
         <location filename="../aboutdialog.py" line="32"/>
         <source>translator-credit</source>
         <translation>Jérôme Lafréchoux</translation>
@@ -12,14 +17,6 @@
         <location filename="../aboutdialog.py" line="34"/>
         <source>There are no translations or the translator doesn&apos;t want to get credits for that.</source>
         <translation>Il n&apos;y a pas de traduction, ou bien le traducteur n&apos;a pas souhaité être crédité pour cela.</translation>
-    </message>
-</context>
-<context>
-    <name>Backends</name>
-    <message>
-        <location filename="../backends/base.py" line="11"/>
-        <source>Missing {} library.</source>
-        <translation>La bibliothèque {} n&apos;est pas installée.</translation>
     </message>
 </context>
 <context>
@@ -278,13 +275,10 @@
         <source>Preferences</source>
         <translation>Préférences</translation>
     </message>
-</context>
-<context>
-    <name>QtCore</name>
     <message>
-        <location filename="../__about__.py" line="7"/>
-        <source>Birthday reminder</source>
-        <translation>Rappel d&apos;anniversaire</translation>
+        <location filename="../preferencesdialog.py" line="128"/>
+        <source>Missing {} library.</source>
+        <translation>La bibliothèque {} n&apos;est pas installée.</translation>
     </message>
 </context>
 <context>

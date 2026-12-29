@@ -124,7 +124,9 @@ class PreferencesDialog(QtWidgets.QDialog):
             else:
                 self.bcknd_chkbx[bcknd.id].setChecked(False)
                 self.bcknd_chkbx[bcknd.id].setEnabled(False)
-                self.bcknd_chkbx[bcknd.id].setToolTip(bcknd.exc_str)
+                self.bcknd_chkbx[bcknd.id].setToolTip(
+                    self.tr("Missing {} library.").format(bcknd.missing_library)
+                )
 
         self.buttonBox.button(
             QtWidgets.QDialogButtonBox.StandardButton.Apply
