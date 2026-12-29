@@ -1,6 +1,12 @@
 Changelog
 ---------
 
+0.8.1 (2026-12-30)
+++++++++++++++++++
+
+- Remind on March 1 for February 29 birthdays in non-leap years
+- Fix crash when displaying error message box
+
 0.8.0 (2026-12-20)
 ++++++++++++++++++
 
