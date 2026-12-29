@@ -35,17 +35,6 @@ class BirthdayList(QtCore.QObject):
         # value: list of (birthdate, name) tuples
         self._birthdays = defaultdict(list)
 
-        self._needs_update = False
-
-    def add(self, name, birthdate):
-        """Add a new birthdate to the collection
-
-        name (str): Person name
-        birthdate (datetime.date): Date of birth
-        """
-        self._needs_update = True
-        self._birthdates[birthdate].append(name)
-
     def bdays_in_period(self):
         """Return True, if there is a birthday in specified period"""
         first_day = self.settings.value("firstday", type=int)
@@ -57,9 +46,6 @@ class BirthdayList(QtCore.QObject):
 
     def check_day(self, day_num=0):
         """Return all birthdays for a given day index in specified period"""
-        if self._needs_update:
-            self._update()
-            self._needs_update = False
         return self._birthdays[day_num]
 
     def reload(self):
@@ -78,7 +64,7 @@ class BirthdayList(QtCore.QObject):
                     self.main_window.show_error_message(str(exc))
                 else:
                     for name, date in birthdates:
-                        self.add(name, date)
+                        self._birthdates[date].append(name)
 
         self._update()
 
