@@ -164,5 +164,5 @@ class MainWindow(QtWidgets.QMainWindow):
             self,
             QtCore.QCoreApplication.applicationName(),
             msg,
-            QtWidgets.QMessageBox.Close,
+            QtWidgets.QMessageBox.StandardButton.Close,
         )
