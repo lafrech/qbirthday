@@ -65,7 +65,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.status_icon.reload_set_icon()
 
         # Set title
-        if self.bday_list.bdays_in_period():
+        if self.bday_list.birthdays:
             self.titleLabel.setText(self.tr("Birthdays"))
         else:
             self.titleLabel.setText(self.tr("No birthdays in specified period"))
@@ -77,10 +77,8 @@ class MainWindow(QtWidgets.QMainWindow):
 
         # Add birthdays
         row = 0
-        firstday = self.settings.value("firstday", type=int)
-        lastday = self.settings.value("lastday", type=int)
-        for delta_day in range(firstday, lastday + 1):
-            for birthdate, name in self.bday_list.check_day(delta_day):
+        for delta_day, bd_list in self.bday_list.birthdays.items():
+            for birthdate, name in bd_list:
                 for col, label in enumerate(
                     self.make_birthday_line(delta_day, name, birthdate)
                 ):

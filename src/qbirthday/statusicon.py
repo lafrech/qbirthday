@@ -59,11 +59,11 @@ class StatusIcon(QtWidgets.QSystemTrayIcon):
 
     def reload_set_icon(self):
         """Set icon according to birthday status"""
-        if self.bday_list.bdays_in_period():
-            if self.bday_list.check_day(0):
-                # Birthday today
-                self.setIcon(QtGui.QIcon(PICS_PATHS["birthdayred"]))
-            else:
-                self.setIcon(QtGui.QIcon(PICS_PATHS["birthday"]))
+        if self.bday_list.birthdays[0]:
+            # Birthday today
+            self.setIcon(QtGui.QIcon(PICS_PATHS["birthdayred"]))
+        elif self.bday_list.birthdays:
+            # Birthday in selected period
+            self.setIcon(QtGui.QIcon(PICS_PATHS["birthday"]))
         else:
             self.setIcon(QtGui.QIcon(PICS_PATHS["nobirthday"]))
