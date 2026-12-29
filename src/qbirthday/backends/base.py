@@ -7,8 +7,6 @@ from PyQt6 import QtCore
 
 from .exceptions import BackendMissingLibraryError
 
-MISSING_LIB_ERR_STR = QtCore.QT_TRANSLATE_NOOP("Backends", "Missing {} library.")
-
 
 class AbstractQObjectMetaclass(type(QtCore.QObject), abc.ABCMeta):
     """Metaclass for an abstract class inheriting QObject
@@ -51,8 +49,5 @@ def try_import(module_name, lib_name=None):
     try:
         module = importlib.import_module(module_name)
     except ImportError as exc:
-        import_err = QtCore.QCoreApplication.translate(
-            "Backends", MISSING_LIB_ERR_STR
-        ).format(lib_name)
-        raise BackendMissingLibraryError(import_err) from exc
+        raise BackendMissingLibraryError(lib_name) from exc
     return module
